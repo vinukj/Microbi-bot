@@ -1,0 +1,10 @@
+chromadb
+langchain
+langchain-community
+unstructured
+unstructured[local-inference]
+streamlit
+streamlit-chat
+cohere
+docx2pdf
+PyPDF2

@@ -1,0 +1,24 @@
+architecture-beta
+    group user(client)[User]
+    group webapp(cloud)[Streamlit Web App]
+    group processing(server)[Processing]
+    group storage(database)[VectorDB_PDFs]
+
+    service browser(internet)[Browser] in user
+    service streamlit(server)[Streamlit UI] in webapp
+    service loader(server)[PDF Loader] in processing
+    service splitter(server)[Text Splitter] in processing
+    service embedder(server)[Cohere Embeddings] in processing
+    service chroma(database)[Chroma VectorDB] in storage
+    service pdfs(disk)[PDF Files] in storage
+    service cohere(cloud)[Cohere LLM API] in processing
+
+    browser:R -- L:streamlit
+    streamlit:R -- L:loader
+    loader:B -- T:splitter
+    splitter:B -- T:embedder
+    embedder:B -- T:chroma
+    loader:R -- L:pdfs
+    streamlit:B -- T:cohere
+    cohere:B -- T:embedder
+    chroma:R -- L:streamlit
